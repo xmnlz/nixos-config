@@ -4,8 +4,5 @@
     withUWSM = true;
   };
 
-  xdg.portal = {
-    enable = true;
-    config.hyprland.default = ["hyprland" "gtk"];
-  };
+  xdg.portal.config.hyprland.default = ["hyprland" "gtk"];
 }

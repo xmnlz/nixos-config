@@ -15,6 +15,12 @@ in {
     zn-cli
   ];
 
+  programs.claude-code.mcpServers.zennotes = {
+    type = "stdio";
+    command = "${zn-cli}/bin/zn-cli";
+    args = ["mcp"];
+  };
+
   # The app rewrites config.toml from its settings screen, so set one key instead of owning the file.
   home.activation.zennotesNoAgentEditReview = lib.hm.dag.entryAfter ["writeBoundary"] ''
     file="${config.xdg.configHome}/zennotes/config.toml"

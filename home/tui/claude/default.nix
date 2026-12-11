@@ -32,15 +32,6 @@
         type = "http";
         url = "https://mcp.posthog.com/mcp";
       };
-
-      zennotes = {
-        type = "stdio";
-        command = "${pkgs.nodejs}/bin/node";
-        args = [
-          "${pkgs.zennotes-desktop}/lib/node_modules/zennotes-monorepo/apps/desktop/out/main/cli.js"
-          "mcp"
-        ];
-      };
     };
 
     settings = {
@@ -85,12 +76,6 @@
 
       env = {
         CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1";
-
-        DISABLE_TELEMETRY = "1";
-        DISABLE_ERROR_REPORTING = "1";
-        DISABLE_GROWTHBOOK = "1";
-
-        DISABLE_AUTOUPDATER = "1";
       };
     };
   };

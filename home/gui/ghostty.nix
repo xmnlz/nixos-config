@@ -1,7 +1,6 @@
 {...}: {
   programs.ghostty = {
     enable = true;
-    enableFishIntegration = true;
     settings = {
       background = "#181818";
       background-opacity = 0.95;

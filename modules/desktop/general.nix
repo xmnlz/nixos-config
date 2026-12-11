@@ -24,16 +24,7 @@
     ];
 
     fontconfig = {
-      enable = true;
-      antialias = true;
-      hinting = {
-        enable = true;
-        style = "slight";
-      };
-      subpixel = {
-        rgba = "rgb";
-        lcdfilter = "default";
-      };
+      subpixel.rgba = "rgb";
       defaultFonts.monospace = ["JetBrainsMono Nerd Font Mono"];
     };
   };
@@ -49,6 +40,5 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
-    wireplumber.enable = true;
   };
 }
