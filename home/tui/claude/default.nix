@@ -36,6 +36,7 @@
 
     settings = {
       model = "claude-opus-5-5[1m]";
+      autoCompactWindow = 800000;
       theme = "dark";
 
       cleanupPeriodDays = 14;
