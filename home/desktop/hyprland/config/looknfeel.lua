@@ -67,6 +67,12 @@ hl.config({
     allow_session_lock_restore = true,
   },
 
+  -- Stretching XWayland windows to scale 2 blurs them (Steam); they scale
+  -- themselves instead, see STEAM_FORCE_DESKTOPUI_SCALING in uwsm.nix
+  xwayland = {
+    force_zero_scaling = true,
+  },
+
   debug = {
     disable_logs = false,
     enable_stdout_logs = true,
