@@ -108,7 +108,10 @@
               id = "battery";
               showBatteryPercentOnlyOnBattery = true;
             }
-            "systemTray"
+            {
+              id = "systemTray";
+              trayMaxVisibleItems = 10;
+            }
             {
               id = "controlCenterButton";
               showMicIcon = true;
