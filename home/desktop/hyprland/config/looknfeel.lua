@@ -2,82 +2,81 @@
 -- https://wiki.hypr.land/Configuring/Basics/Variables/
 
 hl.config({
-  general = {
-    gaps_in = 4,
-    gaps_out = 8,
+	general = {
+		gaps_in = 4,
+		gaps_out = 8,
 
-    border_size = 1,
+		border_size = 1,
 
-    col = {
-      active_border = "rgba(ffffff4d)",
-    },
+		col = {
+			active_border = "rgba(ffffff4d)",
+		},
 
-    -- Snap floating windows to the usable area, so they don't slide under the bar
-    snap = {
-      enabled = true,
-      monitor_gap = 30,
-    },
+		-- Snap floating windows to the usable area, so they don't slide under the bar
+		snap = {
+			enabled = true,
+			monitor_gap = 30,
+		},
 
-    -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
-    resize_on_border = false,
+		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+		resize_on_border = false,
 
-    -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
-    allow_tearing = false,
+		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
+		allow_tearing = false,
 
-    layout = "dwindle",
-  },
+		layout = "dwindle",
+	},
 
-  decoration = {
-    rounding = 12,
-    rounding_power = 6,
+	decoration = {
+		rounding = 12,
+		rounding_power = 6,
 
-    active_opacity = 1.0,
-    inactive_opacity = 1.0,
+		active_opacity = 1.0,
+		inactive_opacity = 1.0,
 
-    shadow = {
-      enabled = true,
-      range = 4,
-      render_power = 3,
-      color = "rgba(1a1a1aee)",
-    },
+		shadow = {
+			enabled = true,
+			range = 4,
+			render_power = 3,
+			color = "rgba(1a1a1aee)",
+		},
 
-    blur = {
-      enabled = false,
-    },
-  },
+		blur = {
+			enabled = false,
+		},
+	},
 
-  animations = {
-    enabled = true,
-  },
+	animations = {
+		enabled = true,
+	},
 
-  dwindle = {
-    preserve_split = true,
-  },
+	dwindle = {
+		preserve_split = true,
+	},
 
-  master = {
-    new_status = "master",
-  },
+	master = {
+		new_status = "master",
+	},
 
-  misc = {
-    force_default_wallpaper = 1,
-    disable_hyprland_logo = true,
-    -- The default 10s runs out before slow apps like Vesktop map their window
-    initial_workspace_token_timeout = 60,
-    -- Off, a restarted lock client loops on the inert lock until a hard reset
-    allow_session_lock_restore = true,
-  },
+	misc = {
+		force_default_wallpaper = 1,
+		disable_hyprland_logo = true,
+		-- The default 10s runs out before slow apps like Vesktop map their window
+		initial_workspace_token_timeout = 60,
+		-- Off, a restarted lock client loops on the inert lock until a hard reset
+		allow_session_lock_restore = true,
+	},
 
-  -- Stretching XWayland windows to scale 2 blurs them (Steam); they scale
-  -- themselves instead, see STEAM_FORCE_DESKTOPUI_SCALING in uwsm.nix
-  xwayland = {
-    force_zero_scaling = true,
-  },
+	-- Stretching XWayland windows to scale 2 blurs them
+	xwayland = {
+		force_zero_scaling = true,
+	},
 
-  debug = {
-    disable_logs = false,
-    enable_stdout_logs = true,
-    colored_stdout_logs = false,
-  },
+	debug = {
+		disable_logs = false,
+		enable_stdout_logs = true,
+		colored_stdout_logs = false,
+	},
 })
 
 -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/

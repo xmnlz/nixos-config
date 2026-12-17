@@ -7,7 +7,6 @@ in {
     export NIXOS_OZONE_WL=1
     export LIBVA_DRIVER_NAME=radeonsi
     export LIBVA_DISPLAY=drm
-    export STEAM_FORCE_DESKTOPUI_SCALING=2
 
     # home.pointerCursor puts these in home.sessionVariables, but those only
     # reach interactive shells, never the compositor. Exporting them here is
