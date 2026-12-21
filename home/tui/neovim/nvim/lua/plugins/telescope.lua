@@ -6,6 +6,10 @@ telescope.setup {
   defaults = {
     file_ignore_patterns = { 'node_modules' },
     sorting_strategy = "ascending",
+    path_display = { "filename_first" },
+    layout_config = {
+      vertical = { preview_cutoff = 0 },
+    },
   },
   pickers = {
     lsp_references = {
@@ -13,7 +17,6 @@ telescope.setup {
       layout_config = {
         preview_height = 0.55,
       },
-      path_display = { "smart" },
     },
 
     lsp_definitions = {
