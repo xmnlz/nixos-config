@@ -3,7 +3,7 @@ local gitsigns = require('gitsigns')
 gitsigns.setup {
   on_attach = function(bufnr)
     local function map(mode, lhs, rhs)
-      vim.keymap.set(mode, lhs, rhs, { buffer = bufnr })
+      vim.keymap.set(mode, lhs, rhs, { buf = bufnr })
     end
 
     map('n', '<leader>bb', gitsigns.blame)

@@ -29,7 +29,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local builtin = require('telescope.builtin')
 
     local function map(key, fn)
-      vim.keymap.set("n", key, fn, { noremap = true, silent = true, buffer = bufnr })
+      vim.keymap.set("n", key, fn, { noremap = true, silent = true, buf = bufnr })
     end
 
 
