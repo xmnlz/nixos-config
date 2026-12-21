@@ -27,6 +27,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Back to pkgs.anomaly-hex once 3.9.1 lands: https://github.com/NixOS/nixpkgs/pull/595970
+    hex = {
+      url = "github:anomalyco/hex/v3.9.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     vicinae.url = "github:vicinaehq/vicinae";
 
     zen-browser = {

@@ -24,6 +24,7 @@
     ./gui/figma.nix
     ./gui/zennotes.nix
     ./gui/herdr.nix
+    ./gui/hex.nix
 
     ./cli/git.nix
     ./cli/ssh.nix
