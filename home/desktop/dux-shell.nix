@@ -14,7 +14,7 @@
     # symlink, so the in-shell settings UI can no longer save.
     settings = {
       # Without it DMS reruns every migration from version 0 on each start.
-      configVersion = 42;
+      configVersion = 52;
 
       acLockTimeout = 180;
       acPostLockMonitorTimeout = 30;
@@ -32,9 +32,13 @@
       batteryLowThreshold = 40;
       batteryCriticalThreshold = 20;
       batteryNotifyLow = true;
+      batteryPopoutStyle = "line";
+      batteryPopoutPowerStyle = "circle";
 
       enableFprint = true;
       greeterEnableFprint = false;
+
+      motionDuration = 0;
 
       clockFormat = "24h";
       clockDateFormat = "dddd - dd/MM/yyyy";
@@ -106,7 +110,18 @@
             "notificationButton"
             {
               id = "battery";
-              showBatteryPercentOnlyOnBattery = true;
+              showBatteryPercent = true;
+              showBatteryPercentOnlyOnBattery = false;
+              showBatteryPowerCharging = false;
+              showBatteryPowerDischarging = false;
+              showBatteryTime = false;
+              showBatteryTimeOnlyOnBattery = true;
+              batteryStyle = "solid";
+              batteryDirection = "horizontal";
+              batterySeparator = "gap";
+              batteryDevices = [
+                { id = "system"; on = true; lowOnly = false; }
+              ];
             }
             {
               id = "systemTray";
@@ -122,7 +137,71 @@
       ];
       barElevationEnabled = false;
 
+      dockConfigs = [
+        {
+          id = "dock";
+          name = "Dock";
+          enabled = false;
+          screenPreferences = ["all"];
+          showOnLastDisplay = true;
+          position = 1;
+          mode = "compact";
+          middleClickAction = "close";
+          taskbarAlign = "center";
+          widgetExpansion = "popout";
+          iconSize = 42;
+          spacing = 8;
+          itemSpacing = 8;
+          margin = 8;
+          notch = false;
+          bottomGap = 0;
+          transparency = 1;
+          followInterfaceStyle = true;
+          autoHide = false;
+          smartAutoHide = false;
+          useOverlayLayer = false;
+          editOnRightClick = false;
+          showEditWidgetsInContextMenu = true;
+          showOnFullscreen = false;
+          openOnOverview = false;
+          groupByApp = false;
+          separatePinnedAndRunningApps = false;
+          showRunningApps = true;
+          restoreSpecialWorkspaceOnClick = false;
+          isolateDisplays = false;
+          indicatorStyle = "circle";
+          borderEnabled = false;
+          borderColor = "surfaceText";
+          borderOpacity = 1;
+          borderThickness = 1;
+          launcherEnabled = true;
+          launcherLogoMode = "os";
+          launcherLogoCustomPath = "";
+          launcherLogoColorOverride = "";
+          launcherLogoSizeOffset = 0;
+          launcherLogoBrightness = 0.5;
+          launcherLogoContrast = 1;
+          maxVisibleApps = 0;
+          maxVisibleRunningApps = 0;
+          showOverflowBadge = true;
+          showTrash = false;
+          trashFileManager = "default";
+          trashCustomCommand = "";
+          magnification = false;
+          magnificationScale = 130;
+          magnificationProfile = "parabolic";
+          magnificationExpand = false;
+          order = [];
+          widgets = [
+            { id = "dock_launcher"; widgetId = "dockLauncher"; enabled = true; }
+            { id = "dock_apps"; widgetId = "appsDock"; enabled = true; }
+            { id = "dock_trash"; widgetId = "dockTrash"; enabled = true; }
+          ];
+        }
+      ];
+
       # Like barConfigs, these lists replace the defaults wholesale.
+      controlCenterColumns = 8;
       controlCenterWidgets = [
         { id = "user"; enabled = true; w = 5; h = 1; col = 0; row = 0; }
         { id = "settings"; enabled = true; w = 1; h = 1; small = true; col = 5; row = 0; }
@@ -146,7 +225,20 @@
         { id = "weather"; w = 1; h = 1; }
         { id = "calendar"; w = 4; h = 4; col = 0; row = 1; }
         { id = "media"; w = 2; h = 4; col = 4; row = 1; }
-        { id = "sysmon"; w = 2; h = 1; }
+        {
+          id = "sysmon";
+          w = 2;
+          h = 1;
+          instanceId = "sysmon-4";
+          config = {
+            layout = "bars";
+            style = "icon";
+            metrics = [
+              { device = "cpu"; vals = ["usage" "temp"]; graph = false; on = true; }
+              { device = "memory"; vals = ["used"]; graph = false; on = true; }
+            ];
+          };
+        }
       ];
       dashOptions = {
         calendar.weekends = true;
