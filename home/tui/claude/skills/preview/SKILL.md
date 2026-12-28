@@ -36,8 +36,8 @@ lives in `~/projects/<task>-lab/` and can be reused for the next round.
   state the screen has. Always language (each the app ships), light and dark.
   Then whichever apply: empty, loading, error, long content, a narrow width.
 - Each variant says in one line what it is betting on.
-- Files go in `/tmp/preview-<task>/`, unless a vault note asks for them in its
-  assets.
+- Files go in `$TMPDIR/preview-<task>/` when ordito sets `$TMPDIR`, else in
+  `/tmp/preview-<task>/`, unless a vault note asks for them in its assets.
 
 ## Check, then show
 
