@@ -231,7 +231,7 @@
           h = 1;
           instanceId = "sysmon-4";
           config = {
-            layout = "bars";
+            layout = "tiles";
             style = "icon";
             metrics = [
               { device = "cpu"; vals = ["usage" "temp"]; graph = false; on = true; }
