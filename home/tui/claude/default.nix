@@ -1,4 +1,12 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  # Stopgap: fastmcp 3.4.7 fails test_storage_data_structure on nixpkgs-unstable,
+  # and hydra never caches this build since fastmcp-slim is marked broken.
+  mcp-nixos = pkgs.mcp-nixos.override {
+    python3Packages = pkgs.python3Packages.overrideScope (final: prev: {
+      fastmcp = prev.fastmcp.overridePythonAttrs {doCheck = false;};
+    });
+  };
+in {
   programs.claude-code = {
     enable = true;
 
@@ -15,7 +23,7 @@
     mcpServers = {
       nixos = {
         type = "stdio";
-        command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+        command = "${mcp-nixos}/bin/mcp-nixos";
       };
 
       linear = {
