@@ -88,7 +88,7 @@ A commit message is the subject line only. Never a body, even when the change se
 
 ## 8. Showing Work
 
-- Open whatever you made for me to look at (a page, a preview, a note) as soon as it is ready, in a background tab (`xdg-open`; the browser keeps it in the background). Do not wait to be asked.
+- Open whatever you made for me to look at (a page, a preview, a note) as soon as it is ready. Do not wait to be asked.
 - Before every commit and every PR, run the repo's review skill if it has one, and fix what it finds.
 - A PR description is short bullets of what the reviewer gets. Any UI change carries before and after screenshots. Add a flow chart only when a flow changed.
 - Upload PR screenshots with `gh pr edit <n> --body-file <file> --attach '<image>#<alt>'`, the body pointing at `![alt](./<image>)`. Never a browser, a branch or a repo for images.

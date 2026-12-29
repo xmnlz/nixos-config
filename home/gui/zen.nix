@@ -18,11 +18,6 @@
         Value = config.xdg.userDirs.download;
         Status = "user";
       };
-      # Links opened from other apps (agents, terminals) load in a background tab.
-      Preferences."browser.tabs.loadDivertedInBackground" = {
-        Value = true;
-        Status = "user";
-      };
     };
   };
 }
