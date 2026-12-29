@@ -1,9 +1,3 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
-  home.packages = [
-    inputs.hex.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+{pkgs, ...}: {
+  home.packages = [pkgs.anomaly-hex];
 }

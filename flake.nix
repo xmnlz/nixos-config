@@ -12,24 +12,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dux-shell = {
-      url = "github:duxlabs-dev/dux-shell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dux-greeter = {
-      url = "github:duxlabs-dev/dux-greeter/stable-2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # No nixpkgs follows on dux-*: their own lock is what nix-cache.duxlabs.dev
+    # has built, so following ours compiles the Qt runtime on every update.
+    dux-shell.url = "github:duxlabs-dev/dux-shell/stable";
+    dux-greeter.url = "github:duxlabs-dev/dux-greeter/stable-2.0";
 
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Back to pkgs.anomaly-hex once 3.9.1 lands: https://github.com/NixOS/nixpkgs/pull/595970
-    hex = {
-      url = "github:anomalyco/hex/v3.9.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
