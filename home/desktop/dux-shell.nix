@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   ...
 }: {
   imports = [
@@ -9,6 +10,9 @@
   programs.dank-material-shell = {
     enable = true;
     systemd.enable = true;
+    # The default rebuilds dms and its Qt runtime against our nixpkgs; this one
+    # is built against dux-shell's own lock, which nix-cache.duxlabs.dev serves.
+    package = inputs.dux-shell.packages.${pkgs.stdenv.hostPlatform.system}.dms-shell;
 
     # Setting `settings` at all turns settings.json into a read-only store
     # symlink, so the in-shell settings UI can no longer save.
