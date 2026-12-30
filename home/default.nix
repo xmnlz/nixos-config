@@ -22,7 +22,6 @@
     ./gui/helium.nix
     ./gui/bitwarden.nix
     ./gui/figma.nix
-    ./gui/zennotes.nix
     ./gui/herdr.nix
     ./gui/hex.nix
 
