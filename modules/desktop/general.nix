@@ -40,5 +40,22 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
+
+    wireplumber.extraConfig."51-laptop-audio-names"."monitor.alsa.rules" = [
+      {
+        matches = [{"node.name" = "alsa_input.pci-0000_c1_00.6.analog-stereo";}];
+        actions.update-props."node.description" = "Laptop mic";
+      }
+      {
+        matches = [{"node.name" = "alsa_output.pci-0000_c1_00.6.analog-stereo";}];
+        actions.update-props."node.description" = "Laptop speaker";
+      }
+    ];
   };
+
+  # The airplane key sits next to Print and turned wifi off on a mistyped screenshot.
+  services.udev.extraHwdb = ''
+    evdev:name:FRMW0004:00 32AC:0006 Wireless Radio Control:*
+     KEYBOARD_KEY_100c6=reserved
+  '';
 }
